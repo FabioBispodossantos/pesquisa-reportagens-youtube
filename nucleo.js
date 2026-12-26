@@ -89,17 +89,18 @@
     }).filter(Boolean);
   }
 
-  const IMPRENSA = ['globo', 'g1', 'jornal*', 'record*', 'sbt*', 'band', 'bandnews*', 'cnn*', 'tv brasil', 'tv cultura', 'metropoles', 'uol', 'bbc*', 'jovem pan*', 'estadao', 'folha*', 'veja', 'r7', 'correio*', 'noticia*', 'news', 'tv senado', 'tv camara', 'agencia brasil', 'reuters', 'associated press', 'al jazeera*', 'dw*', 'euronews*', 'rtp*', 'the new york times', 'the guardian', 'el pais', 'le monde', 'france 24*', 'gazeta*', 'diario*', 'tribuna*', 'reporter*', 'globonews', 'poder360', 'exame', 'infomoney', 'nexo*', 'intercept*', 'piaui', 'agencia publica', 'telejornal*'];
+  const IMPRENSA = ['globo', 'g1', 'jornal*', 'record*', 'sbt*', 'band', 'bandnews*', 'cnn*', 'tv brasil', 'tv cultura', 'metropoles', 'uol', 'bbc*', 'jovem pan*', 'estadao', 'folha*', 'veja', 'r7', 'correio*', 'noticia*', 'news', 'tv senado', 'tv camara', 'agencia brasil', 'reuters', 'associated press', 'al jazeera*', 'dw*', 'euronews*', 'rtp*', 'the new york times', 'the guardian', 'el pais', 'le monde', 'france 24*', 'gazeta*', 'diario*', 'tribuna*', 'reporter*', 'globonews', 'poder360', 'exame', 'infomoney', 'nexo jornal', 'intercept*', 'piaui', 'agencia publica', 'telejornal*', 'canal rural', 'tv pajucara', 'times brasil*', 'cnbc*', 'agencia infra', 'agencia eixos', 'rede tv*', 'redetv*', 'tv gazeta*', 'cbn*', 'tv meio norte', 'rba tv*'];
 
   /** Aplica filtros e categorias definidos pelo pesquisador. Não altera a lista recebida. */
-  function classificar(videos, { incluir = '', excluir = '', categorias = '', imprensa = IMPRENSA } = {}) {
+  function classificar(videos, { incluir = '', excluir = '', categorias = '', imprensa = IMPRENSA, idioma = '' } = {}) {
     const inc = listar(incluir), exc = listar(excluir), cats = lerCategorias(categorias), imp = listar(imprensa);
     return videos.map(v => {
       const txt = v.titulo + ' \n ' + v.descricao;
       return Object.assign({}, v, {
         categorias: cats.filter(c => c.termos.some(t => contem(txt, t))).map(c => c.nome).join(' | '),
         canalImprensa: imp.some(t => contem(v.canal, t)),
-        passaFiltro: (!inc.length || inc.some(t => contem(txt, t))) && !exc.some(t => contem(txt, t)),
+        // sem idioma declarado no YouTube, o vídeo é mantido
+        passaFiltro: (!idioma || !v.idioma || v.idioma.toLowerCase().split('-')[0] === idioma) && (!inc.length || inc.some(t => contem(txt, t))) && !exc.some(t => contem(txt, t)),
       });
     });
   }
@@ -144,7 +145,7 @@
           out.push({ id: v.id, titulo: s.title || '', canal: s.channelTitle || '', canalId: s.channelId || '', publicado: s.publishedAt || '',
             duracaoSeg: segundos(v.contentDetails && v.contentDetails.duration), visualizacoes: n.viewCount === undefined ? null : +n.viewCount,
             curtidas: n.likeCount === undefined ? null : +n.likeCount, comentarios: n.commentCount === undefined ? null : +n.commentCount,
-            descricao: s.description || '', termos: (termos[v.id] || []).join(' | '), link: 'https://www.youtube.com/watch?v=' + v.id, coletadoEm });
+            descricao: s.description || '', idioma: s.defaultAudioLanguage || s.defaultLanguage || '', termos: (termos[v.id] || []).join(' | '), link: 'https://www.youtube.com/watch?v=' + v.id, coletadoEm });
         }
       }
       return out;
@@ -268,9 +269,9 @@
     return zip(arqs);
   }
 
-  const COL_VIDEOS = [['titulo', 'Título', 60], ['canal', 'Canal', 24], ['canalImprensa', 'Provável imprensa', 12], ['categorias', 'Categorias', 24], ['publicado', 'Publicado em (UTC)', 22], ['duracaoSeg', 'Duração (s)', 11], ['visualizacoes', 'Visualizações', 14], ['curtidas', 'Curtidas', 11], ['comentarios', 'Comentários', 12], ['termos', 'Termos de busca', 30], ['link', 'Link', 44], ['id', 'ID do vídeo', 14], ['descricao', 'Descrição', 60], ['coletadoEm', 'Coletado em (UTC)', 24]];
+  const COL_VIDEOS = [['titulo', 'Título', 60], ['canal', 'Canal', 24], ['canalImprensa', 'Provável imprensa', 12], ['categorias', 'Categorias', 24], ['publicado', 'Publicado em (UTC)', 22], ['duracaoSeg', 'Duração (s)', 11], ['visualizacoes', 'Visualizações', 14], ['curtidas', 'Curtidas', 11], ['comentarios', 'Comentários', 12], ['termos', 'Termos de busca', 30], ['link', 'Link', 44], ['id', 'ID do vídeo', 14], ['idioma', 'Idioma declarado', 12], ['descricao', 'Descrição', 60], ['coletadoEm', 'Coletado em (UTC)', 24]];
   const COL_COMENT = [['videoId', 'ID do vídeo', 14], ['videoTitulo', 'Vídeo', 40], ['tipo', 'Tipo', 12], ['id', 'ID do comentário', 28], ['idPai', 'Responde a', 28], ['autor', 'Autor', 20], ['autorCanal', 'Canal do autor', 36], ['texto', 'Texto', 80], ['curtidas', 'Curtidas', 10], ['respostas', 'Respostas', 10], ['publicado', 'Publicado em (UTC)', 22], ['editado', 'Editado em (UTC)', 22], ['link', 'Link', 50]];
   const COL_COMENT_PSEUDO = COL_COMENT.filter(c => c[0] !== 'autorCanal' && c[0] !== 'link');
 
-  return { Cliente, ErroAPI, LIMITE_BUSCAS_DIA, IMPRENSA, COL_VIDEOS, COL_COMENT, COL_COMENT_PSEUDO, semAcento, listar, contem, idDoVideo, segundos, intervalos, lerCategorias, classificar, pseudonimizar, csv, xlsx, versao: '1.0.0' };
+  return { Cliente, ErroAPI, LIMITE_BUSCAS_DIA, IMPRENSA, COL_VIDEOS, COL_COMENT, COL_COMENT_PSEUDO, semAcento, listar, contem, idDoVideo, segundos, intervalos, lerCategorias, classificar, pseudonimizar, csv, xlsx, versao: '1.1.0' };
 });

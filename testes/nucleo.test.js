@@ -50,3 +50,4 @@ test('pseudonimização', () => {
   A.equal(r[0].texto, '[menção] veja [e-mail] ou [telefone]'); A.equal(r[1].texto, 'em 2026 foram 1500'); A.equal(r[0].autor, r[1].autor); A.equal(r[1].idPai, r[0].id); A.ok(!/ana|X1|u1/.test(JSON.stringify(r)));
 });
 test('CSV escapa separador e fórmula', () => { A.equal(P.csv([{ a: '=1+1', b: 'x;"y"', c: -5 }], [['a', 'A'], ['b', 'B'], ['c', 'C']]), '\ufeffA;B;C\r\n\'=1+1;"x;""y""";-5'); });
+test('idioma declarado: descarta outro, mantém sem declaração', () => { const v = i => ({ titulo: '', descricao: '', canal: 'Nexo Crítico', idioma: i }); A.deepEqual(P.classificar([v('pt-BR'), v('es'), v('')], { idioma: 'pt' }).map(x => x.passaFiltro), [true, false, true]); A.equal(P.classificar([v('')])[0].canalImprensa, false); });

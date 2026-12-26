@@ -26,9 +26,9 @@ button.p{background:var(--acc);border-color:var(--acc);color:var(--on)}button:di
 .c{display:flex;gap:9px;align-items:center;font-weight:400;min-height:44px;margin:0;font-size:15px}input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--acc)}
 .h{color:var(--mut);font-size:14px;margin:6px 0 0}a{color:var(--acc)}
 .e{color:var(--err);font-weight:600}.ok{color:var(--acc);font-weight:600}
-summary{cursor:pointer;font-weight:600;padding:8px 0}
+summary{cursor:pointer;font-weight:600;padding:8px 0}#ajuda{padding:8px 18px}#ajuda li{margin-bottom:5px}
 progress{width:100%;height:8px;accent-color:var(--acc);margin-top:8px}
-#status{white-space:pre-line;overflow-wrap:anywhere}
+#status,.av{white-space:pre-line;overflow-wrap:anywhere}
 .tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:24px}
 .tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap}.tabs button[aria-selected=true]{border-color:var(--acc);color:var(--acc)}
 .s{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
@@ -47,6 +47,19 @@ footer{color:var(--mut);font-size:14px;padding:16px 0 48px}
 <header><h1>Pesquisa de reportagens no YouTube</h1>
 <p>Busque vídeos e reportagens de qualquer tema, extraia os comentários e leve tudo para uma planilha. Para pesquisadores de todas as áreas.</p></header>
 <main>
+<details class="card" id="ajuda"><summary>Como usar e recomendações</summary>
+ <h3>O que você precisa</h3>
+ <ul><li>Um computador com Chrome, Edge ou Firefox e internet.</li><li>Uma conta Google, para criar sua chave gratuita. O guia está no passo 1. Cada pessoa usa a própria chave.</li><li>Não precisa instalar nada nem saber programar.</li></ul>
+ <h3>Passo a passo</h3>
+ <ol><li>Clique em <b>Ver exemplo com dados fictícios</b> para conhecer as telas.</li><li>Cole sua chave, leia e marque a concordância e clique em <b>Testar chave</b>.</li><li>Escreva os termos, um por linha, e defina o período.</li><li>Clique em <b>Buscar reportagens</b>, confira a lista e marque as que interessam.</li><li>Clique em <b>Extrair comentários</b>.</li><li>Na aba <b>Exportar</b>, baixe a planilha e salve o projeto.</li></ol>
+ <h3>Para uma boa pesquisa</h3>
+ <ul><li><b>Comece pequeno:</b> um termo, até 50 vídeos e 100 comentários por vídeo. Aumente depois de conferir.</li><li><b>Use termos variados,</b> com sinônimos e nomes populares. Um termo só traz uma parte do assunto.</li><li><b>Em períodos longos,</b> marque a busca por ano.</li><li><b>Confira a lista à mão.</b> Podem vir propagandas, opiniões e vídeos fora do tema. A indicação de imprensa também erra.</li><li><b>Para ter todos os comentários,</b> coloque 0 no máximo por vídeo. Com limite e ordem por relevância, a amostra não representa o conjunto.</li><li><b>Comentários não representam a população,</b> só quem comentou naquele vídeo.</li><li><b>Guarde o relatório de método</b> e informe a data da coleta no seu trabalho.</li></ul>
+ <h3>Cuidados com as pessoas e com os dados</h3>
+ <ul><li>Mantenha marcada a proteção de identidades ao exportar.</li><li>Ao citar um comentário, prefira parafrasear: o texto original pode ser encontrado na busca.</li><li>Redobre o cuidado com saúde, violência, religião, política e menores de idade.</li><li>Verifique se o estudo precisa de comitê de ética.</li><li>Não use para perseguir, expor ou vigiar pessoas.</li><li>Nunca publique sua chave, o projeto salvo ou planilhas com nomes.</li></ul>
+ <h3>Se algo não funcionar</h3>
+ <ul><li><b>Nada acontece ao buscar:</b> confira a chave, a concordância e o aviso abaixo do botão.</li><li><b>Chave inválida:</b> copie de novo, sem espaços.</li><li><b>API não ativada:</b> refaça o passo 3 do guia da chave e espere 1 ou 2 minutos.</li><li><b>Limite atingido:</b> são 100 buscas por dia. Continue no dia seguinte.</li><li><b>Poucos vídeos:</b> troque o tipo de conteúdo para “Todos os vídeos” ou amplie o período.</li></ul>
+</details>
+
 <section class="card"><h2>1. Sua chave de acesso</h2>
  <label for="key">Chave da API do YouTube (gratuita)</label>
  <input id="key" type="password" autocomplete="off" placeholder="AIza…">
@@ -81,9 +94,10 @@ footer{color:var(--mut);font-size:14px;padding:16px 0 48px}
  <div><label for="exc">Descartar se tiver</label><input id="exc" placeholder="trailer, clipe, novela"></div>
  <div><label for="cats">Categorias (uma por linha)</label><textarea id="cats" placeholder="Economia: preço, custo, investimento&#10;Meio ambiente: clima, emissão, carbono"></textarea></div>
  <div><label for="imp">Nomes que indicam canal de imprensa</label><textarea id="imp"></textarea></div></div>
+ <label class="c"><input type="checkbox" id="soidi"> Descartar vídeos que declaram outro idioma, diferente do escolhido acima</label>
  <p class="h">Você pode mudar estes campos depois da busca: o resultado é atualizado sem gastar cota.</p></details>
  <p class="h" id="custo"></p>
- <div class="r"><button class="p" id="buscar">Buscar reportagens</button><button data-parar disabled>Parar</button></div>
+ <div class="r"><button class="p" id="buscar">Buscar reportagens</button><button data-parar disabled>Parar</button></div><p class="h av"></p>
  <details><summary>Já tenho os links dos vídeos</summary><label for="links">Um link por linha</label><textarea id="links"></textarea><div class="r"><button id="addlinks">Adicionar vídeos</button></div></details>
 </section>
 
@@ -101,7 +115,7 @@ footer{color:var(--mut);font-size:14px;padding:16px 0 48px}
  <h3>Extrair comentários dos selecionados</h3>
  <div class="g"><div><label for="max">Máximo por vídeo (0 = todos)</label><input id="max" type="number" min="0" step="100" value="1000"></div><div><label for="oc">Ordem</label><select id="oc"><option value="relevance">Mais relevantes</option><option value="time">Mais recentes</option></select></div></div>
  <label class="c"><input type="checkbox" id="resp" checked> Incluir respostas</label>
- <div class="r"><button class="p" id="extrair">Extrair comentários</button><button data-parar disabled>Parar</button></div></div></section>
+ <div class="r"><button class="p" id="extrair">Extrair comentários</button><button data-parar disabled>Parar</button></div><p class="h av"></p></div></section>
 
 <section id="coment" hidden><div class="card"><h2>Comentários</h2>
  <div class="g"><div><label for="ft">Buscar no texto</label><input id="ft"></div><div><label for="fvd">Reportagem</label><select id="fvd"></select></div><div><label for="ml">Mínimo de curtidas</label><input id="ml" type="number" min="0" value="0"></div></div>
@@ -151,7 +165,7 @@ function custo() { const n = custoBusca(), u = usadas(), r = Math.max(0, P.LIMIT
   $('custo').innerHTML = (n > r ? `<span class="e">Esta pesquisa pode usar até ${n} buscas e restam cerca de ${r} hoje. Reduza termos, anos ou vídeos por busca.</span>` : n ? `Esta pesquisa usa até ${n} de 100 buscas diárias.` : 'A API permite 100 buscas por dia.') + ` Já usadas neste navegador hoje: ${u}.`; }
 const gastou = c => { if (c === 'search') { gravar('prv_buscas', dia() + '|' + (usadas() + 1)); custo(); } };
 
-const status = (t, erro) => { $('status').innerHTML = erro ? `<span class="e">${esc(t)}</span>` : esc(t); };
+const status = (t, erro) => { const h = erro ? `<span class="e">${esc(t)}</span>` : esc(t); $('status').innerHTML = h; document.querySelectorAll('.av').forEach(p => p.innerHTML = h); };
 const prog = v => { $('prog').hidden = v === null; if (v !== null) $('prog').value = v; };
 function cliente() {
   const k = $('key').value.trim();
@@ -214,12 +228,12 @@ $('extrair').onclick = () => {
     }
     historico.push({ quando: new Date().toISOString(), comentarios: total, reportagens: feitos, selecionadas: alvo.length, max, respostas, ordem, unidades: c.gasto.unidades, erros });
     pc = 0; tudo(); if (total) aba('coment');
-    status(`${parou ? 'Interrompido' : 'Concluído'}: ${fmt(total)} comentários. ${feitos} de ${alvo.length} reportagens completas.${erros.length ? '\n' + erros.join('\n') : ''}`, erros.length > 0);
+    status(`${parou ? 'Interrompido' : 'Concluído'}: ${fmt(total)} comentários. ${feitos} de ${alvo.length} reportagens processadas${max ? `, com limite de ${fmt(max)} por vídeo (use 0 para todos)` : ''}.${erros.length ? '\n' + erros.join('\n') : ''}`, erros.length > 0);
   });
 };
 
 // ---- telas
-function tudo() { videos = P.classificar(videos, { incluir: $('inc').value, excluir: $('exc').value, categorias: $('cats').value, imprensa: $('imp').value });
+function tudo() { videos = P.classificar(videos, { incluir: $('inc').value, excluir: $('exc').value, categorias: $('cats').value, imprensa: $('imp').value, idioma: $('soidi').checked ? $('idi').value : '' });
   const nomes = P.lerCategorias($('cats').value).map(c => c.nome), a = $('fc').value; $('fc').innerHTML = '<option value="">Todas</option>' + nomes.map(n => `<option>${esc(n)}</option>`).join('') + (nomes.length ? '<option value="-">Sem categoria</option>' : ''); if ([...$('fc').options].some(o => o.value === a)) $('fc').value = a;
   const ids = new Set(coment.map(c => c.videoId)), b = $('fvd').value; $('fvd').innerHTML = '<option value="">Todas</option>' + videos.filter(v => ids.has(v.id)).map(v => `<option value="${esc(v.id)}">${esc(v.titulo.slice(0, 70))}</option>`).join(''); if (ids.has(b)) $('fvd').value = b;
   telaV(); telaC(); if (!$('analise').hidden) analise(); }
@@ -257,7 +271,7 @@ $('todos').onclick = () => { vistosV.forEach(v => sel.add(v.id)); telaV(); }; $(
 document.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { const d = +b.dataset.pg.slice(1); if (b.dataset.pg[0] === 'v') { pv += d; telaV(); } else { pc += d; telaC(); } });
 let tm; const depois = f => () => { clearTimeout(tm); tm = setTimeout(f, 200); };
 ['fv', 'fc', 'ov', 'soimp'].forEach(i => $(i).oninput = depois(() => { pv = 0; telaV(); })); ['ft', 'fvd', 'ml'].forEach(i => $(i).oninput = depois(() => { pc = 0; telaC(); }));
-['inc', 'exc', 'cats', 'imp'].forEach(i => $(i).oninput = depois(tudo)); ['termos', 'de', 'ate', 'pag', 'porano'].forEach(i => $(i).oninput = custo);
+['inc', 'exc', 'cats', 'imp', 'soidi', 'idi'].forEach(i => $(i).oninput = depois(tudo)); ['termos', 'de', 'ate', 'pag', 'porano'].forEach(i => $(i).oninput = custo);
 
 // ---- exportação
 function baixar(nome, d, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([d], { type: tipo })); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('xst').textContent = `Arquivo ${nome} gerado.`; }
@@ -269,9 +283,9 @@ function metodo() {
   historico.forEach((h, i) => { const q = `${i + 1}. ${new Date(h.quando).toLocaleString('pt-BR')}: `;
     if (h.termos) l.push(q + 'busca', `   Termos: ${h.termos.join(' | ')}`, `   Período: ${h.de || 'sem início'} a ${h.ate || 'data da coleta'} (UTC)${h.porAno ? ', uma busca por ano' : ''}`, `   País: ${h.pais || 'qualquer'}; idioma: ${h.idioma || 'qualquer'}; categoria do YouTube: ${h.categoriaYT || 'todas'}; duração: ${h.duracao || 'qualquer'}; ordem: ${h.ordem}; canal: ${h.canalId || 'todos'}`, `   Até ${h.paginas * 50} vídeos por busca; ${h.encontrados} vídeos únicos; ${h.completo ? 'concluída' : 'INCOMPLETA'}`);
     else if (h.links) l.push(q + `${h.encontrados} vídeos adicionados por link`);
-    else l.push(q + `extração de ${h.comentarios} comentários`, `   Reportagens completas: ${h.reportagens} de ${h.selecionadas}; máximo por vídeo: ${h.max || 'sem limite'}; respostas: ${h.respostas ? 'sim' : 'não'}; ordem: ${h.ordem}`);
+    else l.push(q + `extração de ${h.comentarios} comentários`, `   Reportagens processadas sem falha: ${h.reportagens} de ${h.selecionadas}; máximo por vídeo: ${h.max || 'sem limite'}; respostas: ${h.respostas ? 'sim' : 'não'}; ordem: ${h.ordem}`);
     (h.erros || []).forEach(e => l.push('   Ocorrência: ' + e)); });
-  l.push('', 'FILTROS ATUAIS', `Manter: ${$('inc').value || '(nenhum)'}`, `Descartar: ${$('exc').value || '(nenhum)'}`, `Só provável imprensa: ${$('soimp').checked ? 'sim' : 'não'}`, `Texto no título ou canal: ${$('fv').value || '(nenhum)'}`, `Categoria listada: ${$('fc').value || 'todas'}`, `Comentários: texto "${$('ft').value}"; mínimo de curtidas ${$('ml').value || 0}`, 'Categorias:', ...(P.lerCategorias($('cats').value).map(c => `   ${c.nome}: ${c.termos.join(', ')}`)), '', 'RESULTADO', `Reportagens: ${vistosV.length} listadas de ${videos.length}`, `Comentários e respostas: ${vistosC.length} listados de ${coment.length}`, '', 'LIMITAÇÕES', 'A busca do YouTube não devolve todos os vídeos existentes e varia com o tempo.', 'Categorias e indicação de imprensa são automáticas, por palavras, e exigem conferência manual.', 'Comentários removidos, ocultos ou em revisão não são retornados pela API.');
+  l.push('', 'FILTROS ATUAIS', `Manter: ${$('inc').value || '(nenhum)'}`, `Descartar: ${$('exc').value || '(nenhum)'}`, `Só provável imprensa: ${$('soimp').checked ? 'sim' : 'não'}`, `Descartar outro idioma declarado: ${$('soidi').checked && $('idi').value ? 'sim, manter ' + $('idi').value : 'não'}`, `Texto no título ou canal: ${$('fv').value || '(nenhum)'}`, `Categoria listada: ${$('fc').value || 'todas'}`, `Comentários: texto "${$('ft').value}"; mínimo de curtidas ${$('ml').value || 0}`, 'Categorias:', ...(P.lerCategorias($('cats').value).map(c => `   ${c.nome}: ${c.termos.join(', ')}`)), '', 'RESULTADO', `Reportagens: ${vistosV.length} listadas de ${videos.length}`, `Comentários e respostas: ${vistosC.length} listados de ${coment.length}`, '', 'LIMITAÇÕES', 'A busca do YouTube não devolve todos os vídeos existentes e varia com o tempo.', 'Categorias e indicação de imprensa são automáticas, por palavras, e exigem conferência manual.', 'Comentários removidos, ocultos ou em revisão não são retornados pela API.');
   return l.join('\r\n');
 }
 $('xx').onclick = () => { if (vazio(videos.length)) return; baixar(`pesquisa-youtube-${carimbo()}.xlsx`, P.xlsx([{ nome: 'Reportagens', colunas: P.COL_VIDEOS, linhas: linhasV() }, { nome: 'Comentários', colunas: colC(), linhas: linhasC() }, { nome: 'Método', colunas: [['t', 'Relatório de método', 120]], linhas: metodo().split('\r\n').map(t => ({ t })) }]), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
@@ -279,15 +293,15 @@ $('xv').onclick = () => vazio(videos.length) || baixar(`reportagens-${carimbo()}
 $('xc').onclick = () => vazio(coment.length) || baixar(`comentarios-${carimbo()}.csv`, P.csv(linhasC(), colC()), 'text/csv;charset=utf-8');
 $('xm').onclick = () => vazio(historico.length) || baixar(`metodo-${carimbo()}.txt`, '\ufeff' + metodo(), 'text/plain;charset=utf-8');
 const CAMPOS = ['termos', 'de', 'ate', 'cat', 'pag', 'pais', 'idi', 'dur', 'ord', 'canal', 'inc', 'exc', 'cats', 'imp'];
-$('xp').onclick = () => { if (vazio(videos.length)) return; baixar(`projeto-${carimbo()}.json`, JSON.stringify({ formato: 'pesquisa-reportagens-youtube', versao: 1, ficticio, campos: Object.fromEntries(CAMPOS.map(c => [c, $(c).value])), porano: $('porano').checked, historico, selecionados: [...sel], videos, comentarios: coment }), 'application/json'); salvo = true; };
+$('xp').onclick = () => { if (vazio(videos.length)) return; baixar(`projeto-${carimbo()}.json`, JSON.stringify({ formato: 'pesquisa-reportagens-youtube', versao: 1, ficticio, campos: Object.fromEntries(CAMPOS.map(c => [c, $(c).value])), porano: $('porano').checked, soidi: $('soidi').checked, historico, selecionados: [...sel], videos, comentarios: coment }), 'application/json'); salvo = true; };
 $('abrir').onclick = () => $('arq').click();
 $('arq').onchange = async () => { const f = $('arq').files[0]; $('arq').value = ''; if (!f) return;
   if (!salvo && !confirm('Abrir o projeto substitui o que está na tela. Continuar?')) return;
   try { const j = JSON.parse(await f.text()); if (j.formato !== 'pesquisa-reportagens-youtube' || !Array.isArray(j.videos) || !Array.isArray(j.comentarios)) throw 0;
     const T = (o, ks) => Object.fromEntries(ks.map(k => [k, String(o[k] ?? '')])), N = x => typeof x === 'number' ? x : null;
-    videos = j.videos.map(v => ({ ...T(v, ['id', 'titulo', 'canal', 'canalId', 'publicado', 'descricao', 'termos', 'link', 'coletadoEm']), duracaoSeg: N(v.duracaoSeg) || 0, visualizacoes: N(v.visualizacoes), curtidas: N(v.curtidas), comentarios: N(v.comentarios) }));
+    videos = j.videos.map(v => ({ ...T(v, ['id', 'titulo', 'canal', 'canalId', 'publicado', 'descricao', 'idioma', 'termos', 'link', 'coletadoEm']), duracaoSeg: N(v.duracaoSeg) || 0, visualizacoes: N(v.visualizacoes), curtidas: N(v.curtidas), comentarios: N(v.comentarios) }));
     coment = j.comentarios.map(c => ({ ...T(c, ['videoId', 'videoTitulo', 'tipo', 'id', 'idPai', 'autor', 'autorCanal', 'texto', 'publicado', 'editado', 'link']), curtidas: N(c.curtidas) || 0, respostas: N(c.respostas) || 0 }));
-    historico = Array.isArray(j.historico) ? j.historico : []; ficticio = !!j.ficticio; sel = new Set((j.selecionados || []).map(String)); CAMPOS.forEach(c => { if (j.campos && typeof j.campos[c] === 'string') $(c).value = j.campos[c]; }); $('porano').checked = !!j.porano; salvo = true; tudo(); custo(); aba('videos');
+    historico = Array.isArray(j.historico) ? j.historico : []; ficticio = !!j.ficticio; sel = new Set((j.selecionados || []).map(String)); CAMPOS.forEach(c => { if (j.campos && typeof j.campos[c] === 'string') $(c).value = j.campos[c]; }); $('porano').checked = !!j.porano; $('soidi').checked = !!j.soidi; salvo = true; tudo(); custo(); aba('videos');
     const velho = videos.some(v => Date.now() - Date.parse(v.coletadoEm) > 30 * 864e5);
     status(`Projeto aberto: ${fmt(videos.length)} reportagens e ${fmt(coment.length)} comentários.${velho ? '\nHá dados coletados há mais de 30 dias. As políticas da API pedem que sejam atualizados ou apagados.' : ''}`, velho);
   } catch (e) { status('Este arquivo não é um projeto desta ferramenta.', true); } };

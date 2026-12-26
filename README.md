@@ -16,8 +16,12 @@ Roda no navegador, sem instalar nada e sem servidor. Usa a API oficial do YouTub
 
 ## Como usar
 
-1. Clique em **Code → Download ZIP** e extraia a pasta.
-2. Abra o `index.html` com dois cliques. Mantenha o `nucleo.js` na mesma pasta.
+**Pelo navegador, sem baixar nada:** https://fabiobispodossantos.github.io/pesquisa-reportagens-youtube/
+
+**No seu computador:** clique em **Code → Download ZIP**, extraia a pasta e abra o `index.html`. Mantenha o `nucleo.js` na mesma pasta.
+
+1. Você precisa de um navegador atualizado e de uma conta Google, para criar a chave.
+2. Abra **Como usar e recomendações**, no topo da página.
 3. Cole sua chave da API. O passo 1 da ferramenta mostra como criar uma, grátis.
 4. Escreva os termos de busca, um por linha, e clique em **Buscar reportagens**.
 5. Selecione as reportagens e clique em **Extrair comentários**.
@@ -60,6 +64,17 @@ await cliente.comentarios(lista[0], { max: 500, aoReceber: lote => itens.push(..
 | `xlsx(abas)`, `csv(linhas, colunas)` | Geram os arquivos |
 
 Exemplo completo em [`exemplos/exemplo-node.js`](exemplos/exemplo-node.js). Testes: `node --test`.
+
+## Recomendações de uso
+
+- Comece pequeno: um termo, até 50 vídeos e 100 comentários por vídeo.
+- Use sinônimos e nomes populares do tema. Em períodos longos, faça uma busca por ano.
+- Confira a lista à mão: podem vir propagandas, opiniões e vídeos fora do tema.
+- Para ter todos os comentários, coloque 0 no máximo por vídeo. Uma amostra limitada, ordenada por relevância, não representa o conjunto.
+- Comentários não representam a população, só quem comentou.
+- Informe no trabalho os termos, os filtros e a data da coleta.
+- Prefira parafrasear comentários e redobre o cuidado com temas sensíveis e menores de idade.
+- Não use para perseguir, expor ou vigiar pessoas.
 
 ## Limitações
 
