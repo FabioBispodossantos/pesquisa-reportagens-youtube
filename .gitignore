@@ -1,0 +1,8 @@
+.DS_Store
+.env
+node_modules/
+# resultados de coleta não devem ser publicados (LGPD)
+*.csv
+*.xlsx
+*.json
+*.txt

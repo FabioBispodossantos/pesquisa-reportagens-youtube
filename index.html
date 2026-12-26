@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src https://www.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pesquisa de Reportagens no YouTube</title>
+<meta name="description" content="Busque reportagens de qualquer tema no YouTube, extraia os comentários e exporte para planilha. Gratuito e de código aberto.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7f6,#101514);--card:light-dark(#fff,#18201e);--ink:light-dark(#14201d,#e6eeeb);--mut:light-dark(#566662,#9aaba6);--line:light-dark(#d9e0dd,#2c3835);--acc:light-dark(#0b6b57,#5fd0b3);--on:light-dark(#fff,#0c1a16);--soft:light-dark(#e2f1ec,#1d3932);--err:light-dark(#b3261e,#ff9c94)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding:0 max(3vw,14px)}
+header{padding:26px 0 8px}h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;text-wrap:balance}header p{margin:8px 0 0;color:var(--mut);max-width:68ch}
+h2{font-size:20px;margin:0 0 12px;line-height:1.25}h3{font-size:16px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input,select,textarea,button{font:inherit}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}
+textarea{min-height:104px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{min-height:44px;padding:0 16px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--on)}button:disabled{opacity:.5;cursor:not-allowed}
+.r{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.c{display:flex;gap:9px;align-items:center;font-weight:400;min-height:44px;margin:0;font-size:15px}input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.h{color:var(--mut);font-size:14px;margin:6px 0 0}a{color:var(--acc)}
+.e{color:var(--err);font-weight:600}.ok{color:var(--acc);font-weight:600}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+progress{width:100%;height:8px;accent-color:var(--acc);margin-top:8px}
+#status{white-space:pre-line;overflow-wrap:anywhere}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:24px}
+.tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap}.tabs button[aria-selected=true]{border-color:var(--acc);color:var(--acc)}
+.s{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.t{white-space:pre-wrap;overflow-wrap:anywhere}
+.re .t{border-left:3px solid var(--line);padding-left:16px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:9px;background:var(--soft);margin:2px 4px 0 0}
+.b{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:5px 0}.b span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.b div{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.b i{display:block;height:100%;background:var(--acc)}
+.k{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.k div{border-left:3px solid var(--acc);padding:2px 12px;font-size:13px;color:var(--mut)}.k b{display:block;font-size:25px;color:var(--ink);line-height:1.2}
+footer{color:var(--mut);font-size:14px;padding:16px 0 48px}
+@media(max-width:640px){.m thead{display:none}.m tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.m td{display:block;border:0;padding:3px 0;text-align:left}.m td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:13px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>Pesquisa de reportagens no YouTube</h1>
+<p>Busque vídeos e reportagens de qualquer tema, extraia os comentários e leve tudo para uma planilha. Para pesquisadores de todas as áreas.</p></header>
+<main>
+<section class="card"><h2>1. Sua chave de acesso</h2>
+ <label for="key">Chave da API do YouTube (gratuita)</label>
+ <input id="key" type="password" autocomplete="off" placeholder="AIza…">
+ <label class="c"><input type="checkbox" id="lembrar"> Lembrar a chave neste navegador (não use em computador compartilhado)</label>
+ <label class="c"><input type="checkbox" id="aceito"><span>Li a <a href="#sobre" id="verpriv">privacidade e uso responsável</a> e concordo com os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Termos de Serviço do YouTube</a>.</span></label>
+ <div class="r"><button id="testar">Testar chave</button><button id="demo">Ver exemplo com dados fictícios</button><button id="abrir">Abrir projeto salvo</button><input type="file" id="arq" accept=".json" hidden></div>
+ <p class="h" id="kst" aria-live="polite"></p>
+ <details id="guia"><summary>Não tem chave? Crie a sua em uns 5 minutos</summary>
+ <ol><li>Entre no <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud</a> com sua conta Google.</li>
+ <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Crie um projeto</a> só para esta ferramenta, por exemplo “Pesquisa YouTube”.</li>
+ <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Abra a YouTube Data API v3</a> e clique em <b>Ativar</b>.</li>
+ <li>Em <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credenciais</a>, clique em <b>Criar credenciais → Chave de API</b>. Em “Restrições da API”, marque só a YouTube Data API v3.</li>
+ <li>Copie a chave, cole no campo acima e clique em <b>Testar chave</b>.</li></ol>
+ <p class="h">A chave é como uma senha: não publique nem compartilhe.</p></details>
+</section>
+
+<section class="card"><h2>2. O que você quer pesquisar</h2>
+ <div class="g2"><div><label for="termos">Termos de busca (um por linha)</label>
+ <textarea id="termos" placeholder="energia solar reportagem&#10;evasão escolar jornal&#10;desmatamento Cerrado"></textarea></div>
+ <div class="g"><div><label for="de">De</label><input type="date" id="de"></div><div><label for="ate">Até</label><input type="date" id="ate"></div>
+ <div><label for="cat">Tipo de conteúdo</label><select id="cat"><option value="25">Notícias e política</option><option value="">Todos os vídeos</option><option value="27">Educação</option><option value="28">Ciência e tecnologia</option><option value="17">Esportes</option></select></div>
+ <div><label for="pag">Vídeos por busca</label><select id="pag"><option value="1">até 50</option><option value="2">até 100</option><option value="4">até 200</option><option value="10">até 500</option></select></div></div></div>
+ <label class="c"><input type="checkbox" id="porano"> Fazer uma busca para cada ano do período (melhora a cobertura de períodos longos)</label>
+ <details><summary>País, idioma, duração e canal</summary><div class="g">
+ <div><label for="pais">País</label><select id="pais"><option value="BR">Brasil</option><option value="">Qualquer</option><option value="PT">Portugal</option><option value="AO">Angola</option><option value="MZ">Moçambique</option><option value="AR">Argentina</option><option value="MX">México</option><option value="ES">Espanha</option><option value="US">Estados Unidos</option><option value="GB">Reino Unido</option><option value="FR">França</option></select></div>
+ <div><label for="idi">Idioma preferido</label><select id="idi"><option value="pt">Português</option><option value="">Qualquer</option><option value="es">Espanhol</option><option value="en">Inglês</option><option value="fr">Francês</option></select></div>
+ <div><label for="dur">Duração</label><select id="dur"><option value="">Qualquer</option><option value="short">Menos de 4 min</option><option value="medium">4 a 20 min</option><option value="long">Mais de 20 min</option></select></div>
+ <div><label for="ord">Ordem</label><select id="ord"><option value="relevance">Relevância</option><option value="date">Mais recentes</option><option value="viewCount">Mais vistos</option></select></div>
+ <div><label for="canal">Só no canal (ID que começa com UC)</label><input id="canal"></div></div></details>
+ <details><summary>Filtros e categorias da sua pesquisa</summary><div class="g2">
+ <div><label for="inc">Manter só se título ou descrição tiver</label><input id="inc" placeholder="solar, fotovoltaic*"><p class="h">Separe por vírgula. O asterisco aceita qualquer final.</p></div>
+ <div><label for="exc">Descartar se tiver</label><input id="exc" placeholder="trailer, clipe, novela"></div>
+ <div><label for="cats">Categorias (uma por linha)</label><textarea id="cats" placeholder="Economia: preço, custo, investimento&#10;Meio ambiente: clima, emissão, carbono"></textarea></div>
+ <div><label for="imp">Nomes que indicam canal de imprensa</label><textarea id="imp"></textarea></div></div>
+ <p class="h">Você pode mudar estes campos depois da busca: o resultado é atualizado sem gastar cota.</p></details>
+ <p class="h" id="custo"></p>
+ <div class="r"><button class="p" id="buscar">Buscar reportagens</button><button data-parar disabled>Parar</button></div>
+ <details><summary>Já tenho os links dos vídeos</summary><label for="links">Um link por linha</label><textarea id="links"></textarea><div class="r"><button id="addlinks">Adicionar vídeos</button></div></details>
+</section>
+
+<section class="card" aria-live="polite"><div id="status">Pronto para começar.</div><progress id="prog" max="1" value="0" hidden></progress></section>
+
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-t="videos">Reportagens</button><button role="tab" data-t="coment">Comentários</button><button role="tab" data-t="analise">Análise</button><button role="tab" data-t="exportar">Exportar</button><button role="tab" data-t="sobre">Privacidade e uso</button></div>
+
+<section id="videos"><div class="card"><h2>3. Escolha as reportagens</h2>
+ <div class="g"><div><label for="fv">Filtrar por título ou canal</label><input id="fv"></div><div><label for="fc">Categoria</label><select id="fc"></select></div><div><label for="ov">Ordenar por</label><select id="ov"><option value="">Ordem da busca</option><option value="comentarios">Mais comentados</option><option value="visualizacoes">Mais vistos</option><option value="publicado">Mais recentes</option></select></div></div>
+ <label class="c"><input type="checkbox" id="soimp"> Só canais que parecem ser de imprensa</label>
+ <p class="h" id="cv"></p>
+ <div class="r"><button id="todos">Selecionar os listados</button><button id="nenhum">Limpar seleção</button></div>
+ <div class="s"><table class="m"><thead><tr><th></th><th>Reportagem</th><th>Publicada em</th><th class="n">Visualizações</th><th class="n">Comentários</th></tr></thead><tbody id="tv"></tbody></table></div>
+ <div class="r"><button data-pg="v-1">Anterior</button><span id="pv"></span><button data-pg="v1">Próxima</button></div>
+ <h3>Extrair comentários dos selecionados</h3>
+ <div class="g"><div><label for="max">Máximo por vídeo (0 = todos)</label><input id="max" type="number" min="0" step="100" value="1000"></div><div><label for="oc">Ordem</label><select id="oc"><option value="relevance">Mais relevantes</option><option value="time">Mais recentes</option></select></div></div>
+ <label class="c"><input type="checkbox" id="resp" checked> Incluir respostas</label>
+ <div class="r"><button class="p" id="extrair">Extrair comentários</button><button data-parar disabled>Parar</button></div></div></section>
+
+<section id="coment" hidden><div class="card"><h2>Comentários</h2>
+ <div class="g"><div><label for="ft">Buscar no texto</label><input id="ft"></div><div><label for="fvd">Reportagem</label><select id="fvd"></select></div><div><label for="ml">Mínimo de curtidas</label><input id="ml" type="number" min="0" value="0"></div></div>
+ <p class="h" id="cc"></p><div class="s"><table class="m"><thead><tr><th>Autor</th><th>Texto</th><th class="n">Curtidas</th><th>Data</th></tr></thead><tbody id="tc"></tbody></table></div>
+ <div class="r"><button data-pg="c-1">Anterior</button><span id="pc"></span><button data-pg="c1">Próxima</button></div></div></section>
+
+<section id="analise" hidden><div class="card"><p class="h" style="margin-top:0">Contagens feitas por esta ferramenta sobre os itens listados nas abas anteriores. Não são estatísticas oficiais do YouTube.</p><div class="k" id="kp"></div></div>
+ <div class="g2"><div class="card"><h2>Reportagens por ano</h2><div id="aano"></div></div><div class="card"><h2>Reportagens por categoria</h2><div id="acat"></div></div><div class="card"><h2>Canais com mais reportagens</h2><div id="acan"></div></div><div class="card"><h2>Palavras mais frequentes nos comentários</h2><div id="apal"></div></div></div></section>
+
+<section id="exportar" hidden><div class="card"><h2>Exportar</h2>
+ <label class="c"><input type="checkbox" id="pseudo" checked> Proteger identidades nos comentários (recomendado)</label>
+ <p class="h">Troca os autores por códigos, remove links e IDs e mascara menções, e-mails e telefones. Os textos continuam originais: um trecho copiado ainda pode ser encontrado na busca. Revise antes de publicar.</p>
+ <label class="c"><input type="checkbox" id="sofil" checked> Exportar só o que está nos filtros atuais</label>
+ <div class="r"><button class="p" id="xx">Planilha Excel</button><button id="xv">CSV das reportagens</button><button id="xc">CSV dos comentários</button><button id="xm">Relatório de método</button></div>
+ <h3>Continuar depois</h3><p class="h">O projeto guarda tudo sem proteção de identidade, para você retomar o trabalho. A chave não é incluída. Não publique este arquivo.</p>
+ <div class="r"><button id="xp">Salvar projeto</button><button id="limpar">Apagar tudo da tela</button></div><p id="xst" class="h" aria-live="polite"></p></div></section>
+
+<section id="sobre" hidden><div class="card"><h2>Privacidade e uso responsável</h2>
+ <p>Esta ferramenta usa os <b>Serviços de API do YouTube</b>. Ao usá-la, você concorda com os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Termos de Serviço do YouTube</a> e com a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>. Não é um produto do YouTube nem do Google.</p>
+ <ul><li><b>O que é enviado:</b> sua chave, os termos e os filtros de busca vão do seu navegador direto para o Google. O autor da ferramenta não recebe nada.</li>
+ <li><b>O que fica guardado:</b> neste navegador ficam só a contagem de buscas do dia e, se você marcar, a chave. Os resultados somem ao fechar a página, a menos que você os exporte.</li>
+ <li><b>Prazo:</b> as políticas da API do YouTube limitam a guarda dos dados a 30 dias. Depois disso, colete de novo ou apague. Para prazos maiores, consulte o programa do YouTube para pesquisadores.</li>
+ <li><b>LGPD:</b> comentários são dados pessoais, mesmo públicos. Colete o necessário e não exponha pessoas (Lei nº 13.709/2018, arts. 6º, 7º e 13).</li>
+ <li><b>Ética em pesquisa:</b> verifique com sua instituição se o estudo precisa de avaliação por comitê de ética.</li></ul>
+ <h3>Limites que você deve informar no seu método</h3>
+ <ul><li>A busca do YouTube não devolve todos os vídeos existentes, e o resultado muda com o tempo.</li><li>Só aparecem reportagens publicadas no YouTube, não as de sites de jornais.</li><li>“Notícias e política” é a categoria escolhida por quem publicou. “Provável imprensa” é uma indicação pelo nome do canal. Confira manualmente.</li><li>As categorias são atribuídas por palavras do título e da descrição.</li></ul></div></section>
+</main>
+<footer>Fábio Bispo dos Santos · Código aberto, licença MIT · Fonte dos dados: YouTube</footer>
+</div>
+<script src="nucleo.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id), P = window.PesquisaYT;
+if (!P) { $('status').innerHTML = '<span class="e">Falta o arquivo nucleo.js. Baixe o projeto completo (Code → Download ZIP), extraia e abra o index.html de dentro da pasta.</span>'; return; }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), fmt = n => n === null || n === undefined ? '–' : Number(n).toLocaleString('pt-BR');
+const data = s => s ? s.slice(0, 10).split('-').reverse().join('/') : '';
+const url = s => /^https?:\/\/(www\.)?youtube\.com\//.test(s) ? s : '#';
+const ler = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, gravar = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+let videos = [], coment = [], sel = new Set(), vistosV = [], vistosC = [], pv = 0, pc = 0, ctl = null, historico = [], ficticio = false, salvo = true;
+const PV = 50, PC = 50;
+
+// ---- cota de buscas do dia (o dia do Google vira à meia-noite do Pacífico)
+const dia = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' });
+const usadas = () => { const [d, n] = (ler('prv_buscas') || '').split('|'); return d === dia() ? +n || 0 : 0; };
+const custoBusca = () => P.listar($('termos').value).length * P.intervalos($('de').value, $('ate').value, $('porano').checked).length * +$('pag').value;
+function custo() { const n = custoBusca(), u = usadas(), r = Math.max(0, P.LIMITE_BUSCAS_DIA - u);
+  $('custo').innerHTML = (n > r ? `<span class="e">Esta pesquisa pode usar até ${n} buscas e restam cerca de ${r} hoje. Reduza termos, anos ou vídeos por busca.</span>` : n ? `Esta pesquisa usa até ${n} de 100 buscas diárias.` : 'A API permite 100 buscas por dia.') + ` Já usadas neste navegador hoje: ${u}.`; }
+const gastou = c => { if (c === 'search') { gravar('prv_buscas', dia() + '|' + (usadas() + 1)); custo(); } };
+
+const status = (t, erro) => { $('status').innerHTML = erro ? `<span class="e">${esc(t)}</span>` : esc(t); };
+const prog = v => { $('prog').hidden = v === null; if (v !== null) $('prog').value = v; };
+function cliente() {
+  const k = $('key').value.trim();
+  if (!k) { $('guia').open = true; status('Informe sua chave da API no passo 1. O guia mostra como criar uma.', true); $('key').focus(); return null; }
+  if (!$('aceito').checked) { status('Marque a caixa de concordância no passo 1 para continuar.', true); $('aceito').focus(); return null; }
+  gravar('prv_chave', $('lembrar').checked ? k : null);
+  return new P.Cliente({ chave: k, sinal: ctl && ctl.signal, aoGastar: gastou });
+}
+async function trabalho(f) {
+  if (ctl) return; ctl = new AbortController(); const c = cliente(); if (!c) { ctl = null; return; }
+  ['buscar', 'extrair', 'addlinks', 'testar', 'demo', 'abrir', 'limpar'].forEach(i => $(i).disabled = true); document.querySelectorAll('[data-parar]').forEach(b => b.disabled = false); prog(0);
+  try { await f(c); } catch (e) { status(e.message, e.motivo !== 'interrompido'); }
+  finally { ctl = null; prog(null); ['buscar', 'extrair', 'addlinks', 'testar', 'demo', 'abrir', 'limpar'].forEach(i => $(i).disabled = false); document.querySelectorAll('[data-parar]').forEach(b => b.disabled = true); }
+}
+document.querySelectorAll('[data-parar]').forEach(b => b.onclick = () => { if (ctl) { ctl.abort(); status('Parando…'); } });
+function juntar(novos) {
+  if (ficticio) { videos = []; coment = []; historico = []; sel.clear(); ficticio = false; }
+  const m = new Map(videos.map(v => [v.id, v])); let n = 0;
+  for (const v of novos) { const a = m.get(v.id); if (!a) n++; m.set(v.id, a ? { ...v, termos: [...new Set([...a.termos.split(' | '), ...v.termos.split(' | ')])].filter(Boolean).join(' | ') } : v); }
+  videos = [...m.values()]; salvo = false; return n;
+}
+
+$('testar').onclick = async () => { $('kst').textContent = 'Testando…'; const k = $('key').value.trim(); if (!k) { $('guia').open = true; $('kst').innerHTML = '<span class="e">Cole a chave no campo acima.</span>'; return; }
+  try { await new P.Cliente({ chave: k }).testar(); gravar('prv_chave', $('lembrar').checked ? k : null); $('kst').innerHTML = '<span class="ok">Chave funcionando.</span>'; } catch (e) { $('kst').innerHTML = `<span class="e">${esc(e.message)}</span>`; } };
+$('lembrar').onchange = () => { if (!$('lembrar').checked) gravar('prv_chave', null); };
+
+$('buscar').onclick = () => {
+  const o = { termos: P.listar($('termos').value), de: $('de').value, ate: $('ate').value, porAno: $('porano').checked, paginas: +$('pag').value, ordem: $('ord').value, pais: $('pais').value, idioma: $('idi').value, duracao: $('dur').value, categoriaYT: $('cat').value, canalId: $('canal').value.trim() };
+  if (!o.termos.length) return status('Escreva ao menos um termo de busca.', true);
+  if (o.de && o.ate && o.de > o.ate) return status('A data inicial está depois da final.', true);
+  if (o.porAno && !o.de) return status('Para buscar ano a ano, informe a data inicial.', true);
+  trabalho(async c => {
+    status('Buscando…');
+    const r = await c.buscar({ ...o, progresso: p => { prog(p.feito / p.total); status(`Busca ${p.feito} de ${p.total}: ${fmt(p.encontrados)} vídeos encontrados`); } });
+    const n = juntar(r.videos); historico.push({ quando: new Date().toISOString(), ...o, encontrados: r.videos.length, completo: r.completo, erros: r.erros });
+    pv = 0; tudo(); aba('videos');
+    status(`${fmt(r.videos.length)} vídeos encontrados, ${fmt(n)} novos na lista. ${fmt(vistosV.length)} passam nos seus filtros.${r.completo ? '' : '\nA busca não foi concluída.'}${r.erros.length ? '\n' + r.erros.join('\n') : ''}`, r.erros.length > 0);
+  });
+};
+$('addlinks').onclick = () => { const linhas = $('links').value.split(/[\s,]+/).filter(Boolean), ids = [...new Set(linhas.map(P.idDoVideo).filter(Boolean))], ruins = linhas.filter(l => !P.idDoVideo(l)).length;
+  if (!ids.length) return status('Nenhum link de vídeo válido.', true);
+  trabalho(async c => { const v = await c.detalhes(ids); v.forEach(x => x.termos = 'link informado'); juntar(v); v.forEach(x => sel.add(x.id)); historico.push({ quando: new Date().toISOString(), links: ids.length, encontrados: v.length }); tudo(); aba('videos');
+    status(`${v.length} de ${ids.length} vídeos adicionados e selecionados.${ruins ? ` ${ruins} linha(s) não reconhecida(s).` : ''}`); }); };
+
+$('extrair').onclick = () => {
+  if (ficticio) return status('Estes são dados fictícios. Faça uma busca real para extrair comentários.', true);
+  const alvo = videos.filter(v => sel.has(v.id)); if (!alvo.length) return status('Selecione ao menos uma reportagem na lista.', true);
+  const max = Math.max(0, parseInt($('max').value) || 0), respostas = $('resp').checked, ordem = $('oc').value;
+  trabalho(async c => {
+    const erros = []; let feitos = 0, total = 0, parou = false;
+    for (const [i, v] of alvo.entries()) {
+      const novos = []; let falha = null;
+      try { await c.comentarios(v, { max, respostas, ordem, aoReceber: l => { novos.push(...l); status(`Reportagem ${i + 1} de ${alvo.length}: ${v.titulo}\n${fmt(total + novos.length)} comentários coletados`); prog((i + Math.min(.95, novos.length / (max || v.comentarios || 1))) / alvo.length); } }); feitos++; }
+      catch (e) { falha = e; if (e.motivo !== 'interrompido') erros.push(`${v.titulo}: ${e.message}`); }
+      // Só troca a coleta anterior se a nova terminou ou trouxe mais itens.
+      const antes = coment.filter(x => x.videoId === v.id).length;
+      if (!falha || novos.length > antes) { coment = coment.filter(x => x.videoId !== v.id).concat(novos); salvo = false; }
+      total += novos.length;
+      if (falha && (falha.fatal || falha.motivo === 'interrompido')) { parou = true; break; }
+    }
+    historico.push({ quando: new Date().toISOString(), comentarios: total, reportagens: feitos, selecionadas: alvo.length, max, respostas, ordem, unidades: c.gasto.unidades, erros });
+    pc = 0; tudo(); if (total) aba('coment');
+    status(`${parou ? 'Interrompido' : 'Concluído'}: ${fmt(total)} comentários. ${feitos} de ${alvo.length} reportagens completas.${erros.length ? '\n' + erros.join('\n') : ''}`, erros.length > 0);
+  });
+};
+
+// ---- telas
+function tudo() { videos = P.classificar(videos, { incluir: $('inc').value, excluir: $('exc').value, categorias: $('cats').value, imprensa: $('imp').value });
+  const nomes = P.lerCategorias($('cats').value).map(c => c.nome), a = $('fc').value; $('fc').innerHTML = '<option value="">Todas</option>' + nomes.map(n => `<option>${esc(n)}</option>`).join('') + (nomes.length ? '<option value="-">Sem categoria</option>' : ''); if ([...$('fc').options].some(o => o.value === a)) $('fc').value = a;
+  const ids = new Set(coment.map(c => c.videoId)), b = $('fvd').value; $('fvd').innerHTML = '<option value="">Todas</option>' + videos.filter(v => ids.has(v.id)).map(v => `<option value="${esc(v.id)}">${esc(v.titulo.slice(0, 70))}</option>`).join(''); if (ids.has(b)) $('fvd').value = b;
+  telaV(); telaC(); if (!$('analise').hidden) analise(); }
+const paginas = (n, t) => Math.max(1, Math.ceil(n / t));
+function telaV() {
+  const q = P.semAcento($('fv').value.trim()), c = $('fc').value, o = $('ov').value;
+  vistosV = videos.filter(v => v.passaFiltro && (!$('soimp').checked || v.canalImprensa) && (!q || P.semAcento(v.titulo + ' ' + v.canal).includes(q)) && (!c || (c === '-' ? !v.categorias : v.categorias.split(' | ').includes(c))));
+  if (o) vistosV.sort((a, b) => o === 'publicado' ? (a.publicado < b.publicado ? 1 : -1) : (b[o] ?? -1) - (a[o] ?? -1));
+  pv = Math.max(0, Math.min(pv, paginas(vistosV.length, PV) - 1));
+  $('tv').innerHTML = vistosV.slice(pv * PV, pv * PV + PV).map(v => `<tr><td><input type="checkbox" data-id="${esc(v.id)}" aria-label="Selecionar ${esc(v.titulo)}" ${sel.has(v.id) ? 'checked' : ''}></td><td><a href="${esc(url(v.link))}" target="_blank" rel="noopener">${esc(v.titulo)}</a><br><span class="h">${esc(v.canal)}</span> ${v.canalImprensa ? '<span class="tag">provável imprensa</span>' : ''}${v.categorias.split(' | ').filter(Boolean).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</td><td data-l="Publicada em">${data(v.publicado)}</td><td class="n" data-l="Visualizações">${fmt(v.visualizacoes)}</td><td class="n" data-l="Comentários">${v.comentarios === null ? 'desativados' : fmt(v.comentarios)}</td></tr>`).join('') || `<tr><td colspan="5">${videos.length ? 'Nenhuma reportagem passa nos filtros.' : 'As reportagens encontradas aparecem aqui.'}</td></tr>`;
+  contaV(); $('pv').textContent = `Página ${pv + 1} de ${paginas(vistosV.length, PV)}`;
+}
+const contaV = () => { $('cv').textContent = `${fmt(vistosV.length)} listadas de ${fmt(videos.length)} encontradas · ${fmt(sel.size)} selecionadas`; };
+function telaC() {
+  const q = P.semAcento($('ft').value.trim()), v = $('fvd').value, m = +$('ml').value || 0;
+  vistosC = coment.filter(c => (!v || c.videoId === v) && c.curtidas >= m && (!q || P.semAcento(c.texto).includes(q)));
+  pc = Math.max(0, Math.min(pc, paginas(vistosC.length, PC) - 1));
+  $('tc').innerHTML = vistosC.slice(pc * PC, pc * PC + PC).map(c => `<tr class="${c.tipo === 'resposta' ? 're' : ''}"><td>${esc(c.autor)}${c.tipo === 'resposta' ? '<br><span class="tag">resposta</span>' : ''}</td><td class="t">${esc(c.texto)} <a href="${esc(url(c.link))}" target="_blank" rel="noopener">abrir</a></td><td class="n" data-l="Curtidas">${fmt(c.curtidas)}</td><td data-l="Data">${data(c.publicado)}</td></tr>`).join('') || `<tr><td colspan="4">${coment.length ? 'Nenhum comentário passa nos filtros.' : 'Selecione reportagens e clique em Extrair comentários.'}</td></tr>`;
+  $('cc').textContent = `${fmt(vistosC.length)} listados de ${fmt(coment.length)} coletados`; $('pc').textContent = `Página ${pc + 1} de ${paginas(vistosC.length, PC)}`;
+}
+const PARADAS = new Set('para pela pelo pelos pelas como mais mas sem com que uma uns umas dos das nos nas aos essa esse esta este isso isto aquele aquela seu sua seus suas meu minha ele ela eles elas voce voces nao sim muito muita tambem quando onde porque quem ser ter tem tinha esta estao sao era foi vai vou ate depois antes cada mesmo tudo nada sobre entre num numa por the and this that for you with are was have not but they from what kkk kkkk kkkkk https www com aqui ainda agora assim entao pra pro nem lhe nos seja sido estava eram fazer faz todo toda todos todas'.split(' '));
+const barras = (el, m, n, ordem) => { const l = [...m].sort(ordem || ((a, b) => b[1] - a[1])).slice(0, n), x = Math.max(...l.map(i => i[1])); $(el).innerHTML = l.map(([k, v]) => `<div class="b"><span title="${esc(k)}">${esc(k)}</span><div><i style="width:${v / x * 100}%"></i></div><span class="n">${fmt(v)}</span></div>`).join('') || '<p class="h">Sem dados ainda.</p>'; };
+function analise() {
+  const ano = new Map(), cat = new Map(), can = new Map(), pal = new Map(), som = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+  for (const v of vistosV) { som(ano, v.publicado.slice(0, 4)); som(can, v.canal); (v.categorias ? v.categorias.split(' | ') : ['Sem categoria']).forEach(c => som(cat, c)); }
+  for (const c of vistosC) for (const w of new Set(c.texto.toLowerCase().replace(/https?:\S+|@\S+/g, ' ').match(/\p{L}{3,}/gu) || [])) if (!PARADAS.has(P.semAcento(w))) som(pal, w);
+  $('kp').innerHTML = [[vistosV.length, 'reportagens'], [can.size, 'canais'], [vistosC.length, 'comentários e respostas'], [new Set(vistosC.map(c => c.autorCanal || c.autor)).size, 'autores diferentes']].map(([n, t]) => `<div><b>${fmt(n)}</b>${t}</div>`).join('');
+  barras('aano', ano, 40, (a, b) => a[0] < b[0] ? -1 : 1); barras('acat', cat, 20); barras('acan', can, 15); barras('apal', pal, 25);
+}
+function aba(t) { document.querySelectorAll('#tabs button').forEach(b => { const s = b.dataset.t === t; b.setAttribute('aria-selected', s); $(b.dataset.t).hidden = !s; }); if (t === 'analise') analise(); }
+$('tabs').onclick = e => { if (e.target.dataset.t) aba(e.target.dataset.t); };
+$('verpriv').onclick = () => aba('sobre');
+$('tv').onchange = e => { const i = e.target.dataset.id; if (i) { e.target.checked ? sel.add(i) : sel.delete(i); contaV(); } };
+$('todos').onclick = () => { vistosV.forEach(v => sel.add(v.id)); telaV(); }; $('nenhum').onclick = () => { sel.clear(); telaV(); };
+document.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { const d = +b.dataset.pg.slice(1); if (b.dataset.pg[0] === 'v') { pv += d; telaV(); } else { pc += d; telaC(); } });
+let tm; const depois = f => () => { clearTimeout(tm); tm = setTimeout(f, 200); };
+['fv', 'fc', 'ov', 'soimp'].forEach(i => $(i).oninput = depois(() => { pv = 0; telaV(); })); ['ft', 'fvd', 'ml'].forEach(i => $(i).oninput = depois(() => { pc = 0; telaC(); }));
+['inc', 'exc', 'cats', 'imp'].forEach(i => $(i).oninput = depois(tudo)); ['termos', 'de', 'ate', 'pag', 'porano'].forEach(i => $(i).oninput = custo);
+
+// ---- exportação
+function baixar(nome, d, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([d], { type: tipo })); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('xst').textContent = `Arquivo ${nome} gerado.`; }
+const carimbo = () => new Date().toLocaleString('sv-SE').slice(0, 16).replace(/[ :]/g, '-');
+const linhasV = () => $('sofil').checked ? vistosV : videos, linhasC = () => { const l = $('sofil').checked ? vistosC : coment; return $('pseudo').checked ? P.pseudonimizar(l) : l; }, colC = () => $('pseudo').checked ? P.COL_COMENT_PSEUDO : P.COL_COMENT;
+const vazio = l => { if (!l) $('xst').textContent = 'Ainda não há dados para exportar.'; return !l; };
+function metodo() {
+  const l = ['RELATÓRIO DE MÉTODO', `Gerado em ${new Date().toLocaleString('pt-BR')} com Pesquisa de Reportagens no YouTube, versão ${P.versao}`, 'Fonte: YouTube Data API v3 (search.list, videos.list, commentThreads.list, comments.list)', ficticio ? 'ATENÇÃO: DADOS FICTÍCIOS DE DEMONSTRAÇÃO' : '', '', 'ETAPAS'];
+  historico.forEach((h, i) => { const q = `${i + 1}. ${new Date(h.quando).toLocaleString('pt-BR')}: `;
+    if (h.termos) l.push(q + 'busca', `   Termos: ${h.termos.join(' | ')}`, `   Período: ${h.de || 'sem início'} a ${h.ate || 'data da coleta'} (UTC)${h.porAno ? ', uma busca por ano' : ''}`, `   País: ${h.pais || 'qualquer'}; idioma: ${h.idioma || 'qualquer'}; categoria do YouTube: ${h.categoriaYT || 'todas'}; duração: ${h.duracao || 'qualquer'}; ordem: ${h.ordem}; canal: ${h.canalId || 'todos'}`, `   Até ${h.paginas * 50} vídeos por busca; ${h.encontrados} vídeos únicos; ${h.completo ? 'concluída' : 'INCOMPLETA'}`);
+    else if (h.links) l.push(q + `${h.encontrados} vídeos adicionados por link`);
+    else l.push(q + `extração de ${h.comentarios} comentários`, `   Reportagens completas: ${h.reportagens} de ${h.selecionadas}; máximo por vídeo: ${h.max || 'sem limite'}; respostas: ${h.respostas ? 'sim' : 'não'}; ordem: ${h.ordem}`);
+    (h.erros || []).forEach(e => l.push('   Ocorrência: ' + e)); });
+  l.push('', 'FILTROS ATUAIS', `Manter: ${$('inc').value || '(nenhum)'}`, `Descartar: ${$('exc').value || '(nenhum)'}`, `Só provável imprensa: ${$('soimp').checked ? 'sim' : 'não'}`, `Texto no título ou canal: ${$('fv').value || '(nenhum)'}`, `Categoria listada: ${$('fc').value || 'todas'}`, `Comentários: texto "${$('ft').value}"; mínimo de curtidas ${$('ml').value || 0}`, 'Categorias:', ...(P.lerCategorias($('cats').value).map(c => `   ${c.nome}: ${c.termos.join(', ')}`)), '', 'RESULTADO', `Reportagens: ${vistosV.length} listadas de ${videos.length}`, `Comentários e respostas: ${vistosC.length} listados de ${coment.length}`, '', 'LIMITAÇÕES', 'A busca do YouTube não devolve todos os vídeos existentes e varia com o tempo.', 'Categorias e indicação de imprensa são automáticas, por palavras, e exigem conferência manual.', 'Comentários removidos, ocultos ou em revisão não são retornados pela API.');
+  return l.join('\r\n');
+}
+$('xx').onclick = () => { if (vazio(videos.length)) return; baixar(`pesquisa-youtube-${carimbo()}.xlsx`, P.xlsx([{ nome: 'Reportagens', colunas: P.COL_VIDEOS, linhas: linhasV() }, { nome: 'Comentários', colunas: colC(), linhas: linhasC() }, { nome: 'Método', colunas: [['t', 'Relatório de método', 120]], linhas: metodo().split('\r\n').map(t => ({ t })) }]), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
+$('xv').onclick = () => vazio(videos.length) || baixar(`reportagens-${carimbo()}.csv`, P.csv(linhasV(), P.COL_VIDEOS), 'text/csv;charset=utf-8');
+$('xc').onclick = () => vazio(coment.length) || baixar(`comentarios-${carimbo()}.csv`, P.csv(linhasC(), colC()), 'text/csv;charset=utf-8');
+$('xm').onclick = () => vazio(historico.length) || baixar(`metodo-${carimbo()}.txt`, '\ufeff' + metodo(), 'text/plain;charset=utf-8');
+const CAMPOS = ['termos', 'de', 'ate', 'cat', 'pag', 'pais', 'idi', 'dur', 'ord', 'canal', 'inc', 'exc', 'cats', 'imp'];
+$('xp').onclick = () => { if (vazio(videos.length)) return; baixar(`projeto-${carimbo()}.json`, JSON.stringify({ formato: 'pesquisa-reportagens-youtube', versao: 1, ficticio, campos: Object.fromEntries(CAMPOS.map(c => [c, $(c).value])), porano: $('porano').checked, historico, selecionados: [...sel], videos, comentarios: coment }), 'application/json'); salvo = true; };
+$('abrir').onclick = () => $('arq').click();
+$('arq').onchange = async () => { const f = $('arq').files[0]; $('arq').value = ''; if (!f) return;
+  if (!salvo && !confirm('Abrir o projeto substitui o que está na tela. Continuar?')) return;
+  try { const j = JSON.parse(await f.text()); if (j.formato !== 'pesquisa-reportagens-youtube' || !Array.isArray(j.videos) || !Array.isArray(j.comentarios)) throw 0;
+    const T = (o, ks) => Object.fromEntries(ks.map(k => [k, String(o[k] ?? '')])), N = x => typeof x === 'number' ? x : null;
+    videos = j.videos.map(v => ({ ...T(v, ['id', 'titulo', 'canal', 'canalId', 'publicado', 'descricao', 'termos', 'link', 'coletadoEm']), duracaoSeg: N(v.duracaoSeg) || 0, visualizacoes: N(v.visualizacoes), curtidas: N(v.curtidas), comentarios: N(v.comentarios) }));
+    coment = j.comentarios.map(c => ({ ...T(c, ['videoId', 'videoTitulo', 'tipo', 'id', 'idPai', 'autor', 'autorCanal', 'texto', 'publicado', 'editado', 'link']), curtidas: N(c.curtidas) || 0, respostas: N(c.respostas) || 0 }));
+    historico = Array.isArray(j.historico) ? j.historico : []; ficticio = !!j.ficticio; sel = new Set((j.selecionados || []).map(String)); CAMPOS.forEach(c => { if (j.campos && typeof j.campos[c] === 'string') $(c).value = j.campos[c]; }); $('porano').checked = !!j.porano; salvo = true; tudo(); custo(); aba('videos');
+    const velho = videos.some(v => Date.now() - Date.parse(v.coletadoEm) > 30 * 864e5);
+    status(`Projeto aberto: ${fmt(videos.length)} reportagens e ${fmt(coment.length)} comentários.${velho ? '\nHá dados coletados há mais de 30 dias. As políticas da API pedem que sejam atualizados ou apagados.' : ''}`, velho);
+  } catch (e) { status('Este arquivo não é um projeto desta ferramenta.', true); } };
+$('limpar').onclick = () => { if (!salvo && !confirm('Apagar todos os resultados da tela?')) return; videos = []; coment = []; historico = []; sel.clear(); ficticio = false; salvo = true; tudo(); status('Resultados apagados.'); };
+addEventListener('beforeunload', e => { if (!salvo) e.preventDefault(); });
+
+$('demo').onclick = () => {
+  if (!salvo && !confirm('O exemplo substitui o que está na tela. Continuar?')) return;
+  const T = ['Energia solar cresce em escolas públicas', 'Preço do painel solar cai no ano', 'Clima extremo muda rotina de agricultores', 'Universidade testa nova bateria', 'Cidade investe em ônibus elétrico', 'Entenda a conta de luz'], C = ['Jornal Exemplo', 'Canal Ciência Fictícia', 'TV Modelo Notícias'], F = ['Reportagem muito clara, aprendi bastante.', 'Quanto custa instalar na minha casa?', 'Faltou mostrar o lado dos agricultores.', '@pessoa2 concordo com você', 'Na minha cidade o preço ainda é alto.', 'Vou usar esta reportagem na aula.'];
+  $('cats').value = 'Economia: preço, conta, investe\nMeio ambiente: clima, solar\nEducação: escola*, universidade'; $('inc').value = $('exc').value = '';
+  const agora = new Date().toISOString();
+  videos = Array.from({ length: 18 }, (_, i) => ({ id: 'EXEMPLO' + String(i).padStart(4, '0'), titulo: T[i % 6] + (i > 5 ? `, parte ${Math.floor(i / 6) + 1}` : ''), canal: C[i % 3], canalId: '', publicado: `${2022 + i % 5}-0${1 + i % 9}-15T12:00:00Z`, duracaoSeg: 120 + i * 20, visualizacoes: 900 + i * 731, curtidas: 40 + i * 9, comentarios: 6, descricao: '', termos: 'exemplo', link: '', coletadoEm: agora }));
+  coment = videos.slice(0, 10).flatMap((v, i) => F.map((t, k) => ({ videoId: v.id, videoTitulo: v.titulo, tipo: k === 3 ? 'resposta' : 'comentário', id: `ex${i}-${k}`, idPai: k === 3 ? `ex${i}-2` : '', autor: '@pessoa' + ((i + k) % 9), autorCanal: '', texto: t, curtidas: (i * 7 + k * 3) % 23, respostas: k === 2 ? 1 : 0, publicado: v.publicado, editado: v.publicado, link: '' })));
+  historico = [{ quando: agora, links: 18, encontrados: 18 }]; sel = new Set(videos.slice(0, 10).map(v => v.id)); ficticio = true; salvo = true; pv = pc = 0; tudo(); aba('videos'); status('Exemplo com dados fictícios carregado. Explore as abas abaixo.');
+};
+
+$('imp').value = P.IMPRENSA.join(', ');
+const k = ler('prv_chave'); if (k) { $('key').value = k; $('lembrar').checked = true; }
+custo(); tudo(); aba('videos');
+})();
+</script>
+</body>
+</html>
